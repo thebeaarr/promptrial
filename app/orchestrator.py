@@ -23,7 +23,7 @@ from .judge import JUDGE_MODEL, run_judge
 from .llm import call_llm, LLMError, RateLimitError , is_mock
 
 RUNS: dict[str, dict] = {} # run_id -> state ? 
-RUNS_DIR=  Path(__file__).resolve().parent.parent / "run"
+RUNS_DIR=  Path(__file__).resolve().parent.parent / "runs"  # where to save finished runs
 
 
 def new_run(task: str, prompt_a : str, prompt_b : str ) -> str :
@@ -33,7 +33,7 @@ def new_run(task: str, prompt_a : str, prompt_b : str ) -> str :
         "status": "running",
         "mock": is_mock(),
         "models": {"agent": AGENT_MODEL , "judge": JUDGE_MODEL},
-        "reliablity": ["Blind Shuffle" , "JSON Validation(+1 retry)"],
+        "reliability": ["Blind Shuffle" , "JSON Validation(+1 retry)"],
         "task": task,
         "prompt_a": prompt_a,
         "prompt_b": prompt_b,
@@ -42,7 +42,7 @@ def new_run(task: str, prompt_a : str, prompt_b : str ) -> str :
         "agent_b" : {"status": "pending", "output": None, "error": None},
         "judge"   : {"status": "pending", "output": None, "error": None, "log": []},
     }
-    threading.Thread(target=_run ,args=(run_id) , daemon=True).start()
+    threading.Thread(target=_run ,args=(run_id,) , daemon=True).start()
     return run_id 
 
 
@@ -84,7 +84,7 @@ def _run(run_id: str):
     else :
         judge["status"] = "running"
         try :
-            judge["output"] = run_judge(state["task"], state["agent_a"]["output"] , state["agent_a"]["output"] , judge["log"])
+            judge["output"] = run_judge(state["task"], state["agent_a"]["output"] , state["agent_b"]["output"] , judge["log"])
             judge["status"] = "done"
         except Exception as e:
             judge["error"] = _describe(e)
@@ -104,4 +104,3 @@ def _save(state: dict):
         (RUNS_DIR / name).write_text(json.dumps(state , indent=2 , ensure_ascii=False))
     except OSError:
         pass
-    
