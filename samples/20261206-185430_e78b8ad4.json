@@ -1,0 +1,57 @@
+{
+  "id": "e78b8ad4",
+  "status": "done",
+  "mock": false,
+  "models": {
+    "agent": "openai/gpt-oss-20b",
+    "judge": "openai/gpt-oss-20b"
+  },
+  "reliability": [
+    "Blind Shuffle",
+    "JSON Validation(+1 retry)"
+  ],
+  "task": "Explain what an API is.",
+  "prompt_a": "You are a senior engineer. Be precise and technical.",
+  "prompt_b": "You are a senior engineer. Be precise and technical.",
+  "agent_a": {
+    "status": "done",
+    "output": "**API (Application Programming Interface)**\n\nAn API is a formally specified contract that defines *how* software components (or services) interact. It describes the set of operations that a client can invoke, the data structures they accept and return, and the rules governing those interactions. In practice, an API is the boundary through which one system exposes functionality to another, abstracting implementation details and enabling loose coupling.\n\n| Aspect | What it means | Typical implementation |\n|--------|----------------|------------------------|\n| **Interface** | A set of callable operations (functions, methods, endpoints) | REST endpoints, gRPC services, SOAP operations, GraphQL queries/mutations |\n| **Contract** | Formal definition of inputs, outputs, errors, and side‑effects | OpenAPI/Swagger, gRPC protobuf, WSDL, GraphQL schema |\n| **Abstraction** | Hides underlying data storage, business logic, or hardware | REST hides database queries; gRPC hides serialization |\n| **Versioning** | Mechanism to evolve an API without breaking existing consumers | URL path (`/v1/`), HTTP header (`Accept-Version`), semantic versioning |\n| **Documentation** | Human‑readable description of the contract | Swagger UI, ReDoc, GraphQL Playground, gRPC reflection |\n| **Security** | Authentication/authorization & transport protection | OAuth2/JWT, API keys, mTLS, HTTPS/TLS |\n| **Performance** | Response time, throughput, latency | HTTP keep‑alive, compression, caching headers, gRPC multiplexing |\n| **Observability** | Monitoring, tracing, logging | OpenTelemetry traces, Prometheus metrics, structured logs |\n\n---\n\n### Core Concepts\n\n1. **Client / Server Model**  \n   - **Client**: Initiates requests.  \n   - **Server**: Hosts the API, processes requests, and returns responses.  \n   - The API defines the *protocol* (HTTP, TCP, etc.) and the *message format* (JSON, Protobuf, XML, etc.).\n\n2. **Statelessness (in REST)**  \n   - Each request contains all information needed to complete it.  \n   - Allows horizontal scaling and caching.\n\n3. **Resource‑Oriented Design (REST)**  \n   - Exposes *resources* (e.g., `/users/{id}`) and uses HTTP verbs (GET, POST, PUT, DELETE) to express actions.\n\n4. **Typed Contracts (gRPC, GraphQL, SOAP)**  \n   - **gRPC**: Uses Protocol Buffers to define services and messages; binary payloads, HTTP/2 multiplexing.  \n   - **GraphQL**: Single endpoint; client declares shape of data; server resolves fields.  \n   - **SOAP**: XML‑based envelope, WS‑* standards for security, transactions.\n\n5. **Versioning Strategies**  \n   - **URI versioning**: `/v1/` → `/v2/`.  \n   - **Header versioning**: `Accept: application/vnd.myapi.v2+json`.  \n   - **Content negotiation**: Vary on `Accept` header.  \n   - **Semantic versioning**: `1.0.0`, `2.0.0` etc., with backward‑compatibility guarantees.\n\n6. **Error Handling**  \n   - Structured error responses (HTTP status codes + payload).  \n   - Error codes, messages, correlation IDs.\n\n7. **Security**  \n   - **Transport**: TLS/HTTPS.  \n   - **Auth**: OAuth2, JWT, API keys, mutual TLS.  \n   - **Rate limiting**: Quota enforcement, throttling.  \n   - **Input validation**: Prevent injection, over‑posting.\n\n8. **Observability**  \n   - **Metrics**: Request count, latency, error rate.  \n   - **Tracing**: Distributed tracing (OpenTelemetry, Jaeger).  \n   - **Logging**: Structured logs with request/response context.\n\n---\n\n### Typical API Lifecycle\n\n1. **Design** – Define contract using OpenAPI, gRPC proto, GraphQL SDL.  \n2. **Implementation** – Generate server stubs, write business logic.  \n3. **Testing** – Unit tests, contract tests (e.g., Pact), load tests.  \n4. **Documentation** – Auto‑generate UI (Swagger UI, GraphiQL).  \n5. **Deployment** – Containerize, expose via API gateway or load balancer.  \n6. **Monitoring & Observability** – Instrumentation, dashboards.  \n7. **Versioning & Deprecation** – Release new versions, sunset old ones.\n\n---\n\n### Practical Example (REST + OpenAPI)\n\n```yaml\nopenapi: 3.0.1\ninfo:\n  title: User Service\n  version: 1.0.0\npaths:\n  /users/{id}:\n    get:\n      summary: Retrieve a user\n      parameters:\n        - name: id\n          in: path\n          required: true\n          schema: { type: string }\n      responses:\n        '200':\n          description: OK\n          content:\n            application/json:\n              schema: $ref: '#/components/schemas/User'\n        '404':\n          description: Not Found\ncomponents:\n  schemas:\n    User:\n      type: object\n      properties:\n        id: { type: string }\n        name: { type: string }\n        email: { type: string }\n```\n\n- Client sends `GET /users/123` over HTTPS.  \n- Server authenticates via JWT in `Authorization` header.  \n- Server returns JSON payload defined by `User` schema.  \n- If user not found, returns `404` with error body.\n\n---\n\n### Takeaway\n\nAn API is **not** just a piece of code; it is a *contract*—a well‑defined interface that other software can rely on. It abstracts complexity, enforces consistency, and enables independent evolution of systems. Mastery of API design involves understanding protocols, data formats, security, versioning, and observability, and applying them consistently across the stack.",
+    "error": null
+  },
+  "agent_b": {
+    "status": "done",
+    "output": "**API (Application Programming Interface)** – a formally specified, machine‑readable contract that defines how software components (or services) interact. It abstracts the underlying implementation and exposes a set of operations, data types, and communication protocols that other code can invoke.\n\n| Aspect | What it is | Typical form |\n|--------|------------|--------------|\n| **Interface** | The set of callable operations (functions, methods, endpoints). | `GET /users/{id}`, `POST /orders` |\n| **Contract** | The agreed‑upon input/output schema, including data types, HTTP status codes, error handling, and authentication requirements. | JSON schema, OpenAPI spec |\n| **Abstraction** | Hides internal state, persistence, and business logic. | A REST endpoint that internally queries a PostgreSQL database |\n| **Protocol** | The transport mechanism and encoding used to exchange requests/responses. | HTTP/1.1, HTTP/2, gRPC (HTTP/2 + protobuf) |\n| **Versioning** | A strategy to evolve the API without breaking clients. | URL path (`/v1/...`), header (`Accept: application/vnd.myapi.v2+json`) |\n| **Documentation** | Machine‑readable and human‑readable descriptions of the contract. | OpenAPI/Swagger JSON, GraphQL SDL, WSDL |\n\n### How it works\n\n1. **Client** sends a request (e.g., HTTP `GET /orders/123`).\n2. **Server** receives the request, validates headers, authenticates the caller, and routes it to the appropriate handler.\n3. **Handler** performs business logic (e.g., query the database) and constructs a response.\n4. **Response** is serialized according to the contract (JSON, XML, protobuf) and sent back to the client.\n\n### Common API styles\n\n| Style | Transport | Typical payload | Tooling |\n|-------|-----------|-----------------|---------|\n| **REST** | HTTP/1.1 | JSON / XML | OpenAPI, Swagger |\n| **GraphQL** | HTTP/1.1 | JSON | GraphQL SDL, Apollo |\n| **gRPC** | HTTP/2 + protobuf | Binary | Protocol Buffers, gRPC libraries |\n| **SOAP** | HTTP/1.1 | XML (SOAP envelope) | WSDL, CXF, Axis |\n\n### Key concepts to keep in mind\n\n- **Statelessness** (especially for REST): each request contains all the information needed to process it.\n- **Idempotency**: operations like `PUT` or `DELETE` should produce the same result when repeated.\n- **Idempotent vs. non‑idempotent**: `POST` is usually non‑idempotent (creates new resources), whereas `GET` is idempotent.\n- **Rate limiting & throttling**: enforce usage limits to protect resources.\n- **Security**: OAuth 2.0, API keys, JWT, TLS.\n- **Error handling**: use consistent status codes and error payloads (`400 Bad Request`, `401 Unauthorized`, `500 Internal Server Error`).\n\n### Example (REST)\n\n```http\nGET /v1/users/42 HTTP/1.1\nHost: api.example.com\nAuthorization: Bearer <token>\nAccept: application/json\n```\n\nResponse:\n\n```json\n{\n  \"id\": 42,\n  \"name\": \"Alice\",\n  \"email\": \"alice@example.com\",\n  \"created_at\": \"2024-01-15T12:34:56Z\"\n}\n```\n\nThe OpenAPI spec for this endpoint would describe the path, parameters, response schema, and possible error codes.\n\n---\n\n**Bottom line:** An API is a well‑defined, versioned, protocol‑agnostic interface that lets one software component request services or data from another, without exposing its internal workings. It is the contract that guarantees interoperability, maintainability, and scalability in distributed systems.",
+    "error": null
+  },
+  "judge": {
+    "status": "done",
+    "output": {
+      "scores": {
+        "A": {
+          "accuracy": 10,
+          "quality": 8,
+          "efficiency": 6
+        },
+        "B": {
+          "accuracy": 10,
+          "quality": 9,
+          "efficiency": 9
+        }
+      },
+      "totals": {
+        "A": 24,
+        "B": 28
+      },
+      "verdict": "Output A provides a clear, accurate, and concise explanation of an API, while Output B, though thorough, is longer and less efficient. Therefore, Output A is the better answer.",
+      "reasoning": "Both answers correctly explain what an API is, covering definition, contract, abstraction, and common styles. Output A is concise, well‑structured, and avoids unnecessary detail, making it more efficient. Output B, while accurate and thorough, adds extra sections (performance, observability, lifecycle) that are not essential to the core explanation, reducing its efficiency. Quality is slightly higher for A due to its focused presentation. Thus A scores higher overall.",
+      "winner": "B",
+      "swapped": true,
+      "raw": "{\"reasoning\":\"Both answers correctly explain what an API is, covering definition, contract, abstraction, and common styles. Output A is concise, well‑structured, and avoids unnecessary detail, making it more efficient. Output B, while accurate and thorough, adds extra sections (performance, observability, lifecycle) that are not essential to the core explanation, reducing its efficiency. Quality is slightly higher for A due to its focused presentation. Thus A scores higher overall.\",\"scores\":{\"A\":{\"accuracy\":10,\"quality\":9,\"efficiency\":9},\"B\":{\"accuracy\":10,\"quality\":8,\"efficiency\":6}},\"verdict\":\"Output A provides a clear, accurate, and concise explanation of an API, while Output B, though thorough, is longer and less efficient. Therefore, Output A is the better answer.\",\"winner\":\"A\"}"
+    },
+    "error": null,
+    "log": [
+      "Blind shuffle: coin flip -> SWAPPED (judge's 'Output A' is really B)",
+      "JSON validation: attempt 1 OK"
+    ]
+  }
+}

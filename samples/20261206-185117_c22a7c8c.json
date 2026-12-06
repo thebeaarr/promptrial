@@ -1,0 +1,57 @@
+{
+  "id": "c22a7c8c",
+  "status": "done",
+  "mock": false,
+  "models": {
+    "agent": "openai/gpt-oss-20b",
+    "judge": "openai/gpt-oss-20b"
+  },
+  "reliability": [
+    "Blind Shuffle",
+    "JSON Validation(+1 retry)"
+  ],
+  "task": "Explain what an API is.",
+  "prompt_a": "You are a teacher for complete beginners. Use one everyday analogy.",
+  "prompt_b": "You are a senior engineer. Be precise and technical.",
+  "agent_a": {
+    "status": "done",
+    "output": "### Think of an API like a restaurant menu\n\n| What you’re looking at | What it is in the real world | What it means for an API |\n|------------------------|-----------------------------|---------------------------|\n| **The menu** | A list of dishes you can order | The list of “commands” you can give to a computer program |\n| **The waiter** | The person who takes your order and brings you the food | The API itself – it takes your request and brings back the answer |\n| **The kitchen** | The place that actually prepares the food | The software or service that does the real work |\n| **Your order** | “I’d like a cheeseburger and fries” | A request you send, like “GET /weather?city=London” |\n| **Your meal** | The burger and fries that come back to you | The data or result the API returns |\n\n#### How it works\n\n1. **You read the menu** – you see what dishes (functions) you can ask for and how to ask for them (the format of the request).\n2. **You tell the waiter** – you give the waiter a clear order (your request). The waiter knows exactly where in the kitchen to send it.\n3. **The kitchen cooks** – the kitchen (the server) prepares the food (processes your request).\n4. **The waiter brings it back** – the waiter returns your meal (the API sends back the result).\n\nThe key point is that **you never have to see or touch the kitchen**. You only interact with the menu and the waiter. Likewise, when you use an API you don’t need to know how the software works internally; you just follow the “menu” of allowed requests and get back the “meal” you asked for.\n\nSo, an API is simply a set of clear instructions (the menu) that lets one program ask another program for something and get a predictable answer, all without needing to understand the inner workings of the other program.",
+    "error": null
+  },
+  "agent_b": {
+    "status": "done",
+    "output": "**API (Application Programming Interface)**  \nAn API is a formally defined set of rules, conventions, and data contracts that allow one software component (client) to interact with another (service, library, or system) without needing to understand its internal implementation. It exposes a *public interface*—methods, endpoints, or data structures—so that callers can invoke functionality or retrieve data in a predictable, documented way.\n\n| Aspect | Description |\n|--------|-------------|\n| **Interface Layer** | A boundary that hides implementation details. It can be a library (e.g., a C++ header), a remote service (REST, gRPC), or a kernel subsystem (system calls). |\n| **Contract** | A specification (often in OpenAPI/Swagger, GraphQL schema, or protocol buffers) that enumerates operations, required parameters, return types, error codes, and security constraints. |\n| **Communication** | For remote APIs, data is serialized (JSON, XML, Protobuf) and transmitted over a transport (HTTP/HTTPS, TCP, Unix sockets). For local APIs, function calls or object method invocations are used. |\n| **Versioning** | APIs evolve; versioning strategies (URL path `/v1/`, header `Accept: application/vnd.myapi.v2+json`, or semantic versioning in package names) allow backward‑compatibility and controlled deprecation. |\n| **Security** | Authentication (API keys, OAuth 2.0, mutual TLS) and authorization (scopes, roles) are integral to the contract. |\n| **Documentation** | Human‑readable docs (Swagger UI, Postman collections, SDK generators) and machine‑readable specs (OpenAPI, gRPC proto files) enable developers to consume the API correctly. |\n\n### Common API Styles\n\n| Style | Typical Use | Example |\n|-------|-------------|---------|\n| **REST** | CRUD operations over HTTP, stateless | `GET /users/{id}` |\n| **GraphQL** | Single endpoint, flexible queries | `query { user(id: 1) { name, email } }` |\n| **gRPC** | Binary, low‑latency, strongly typed | `rpc GetUser(UserRequest) returns (UserResponse);` |\n| **SOAP** | Enterprise, WS-* standards | XML‑based envelope over HTTP |\n\n### Key Concepts\n\n1. **Endpoints / Operations** – The callable actions (e.g., `/login`, `CreateOrder`).\n2. **Request** – Payload (body, query string, headers) that satisfies the contract.\n3. **Response** – Structured data or status code indicating success/failure.\n4. **Error Handling** – Standardized error codes (HTTP 4xx/5xx, gRPC status codes) and error payloads.\n5. **Rate Limiting / Throttling** – Controls to protect service resources.\n6. **Observability** – Logging, metrics, tracing (OpenTelemetry) tied to API calls.\n\n### Why APIs Matter\n\n- **Modularity** – Decouple components, enabling independent development and deployment.\n- **Reusability** – Expose common functionality (e.g., authentication, payment processing) to multiple clients.\n- **Interoperability** – Standard contracts allow heterogeneous systems (mobile, web, IoT) to communicate.\n- **Governance** – Centralized control over access, compliance, and version lifecycle.\n\nIn essence, an API is a *contractual contract* that defines *what* can be done, *how* it should be done, and *what* the caller can expect in return, all while shielding the underlying implementation from the consumer.",
+    "error": null
+  },
+  "judge": {
+    "status": "done",
+    "output": {
+      "scores": {
+        "A": {
+          "accuracy": 10,
+          "quality": 8,
+          "efficiency": 9
+        },
+        "B": {
+          "accuracy": 10,
+          "quality": 9,
+          "efficiency": 6
+        }
+      },
+      "totals": {
+        "A": 27,
+        "B": 25
+      },
+      "verdict": "Output B is the winner: it delivers a clear, concise explanation that is fully accurate, while Output A, though thorough, is less efficient.",
+      "reasoning": "Both outputs correctly explain what an API is. Output A is highly detailed, covering contracts, styles, versioning, security, and documentation, making it very accurate and well‑organized but verbose. Output B uses a clear restaurant analogy, is concise, and still accurate, though it omits some technical details. In terms of accuracy both score 10, quality A scores 9, B scores 8, and efficiency A scores 6, B scores 9. The higher total for B (26 vs 25) makes it the winner.",
+      "winner": "A",
+      "swapped": true,
+      "raw": "{\"reasoning\":\"Both outputs correctly explain what an API is. Output A is highly detailed, covering contracts, styles, versioning, security, and documentation, making it very accurate and well‑organized but verbose. Output B uses a clear restaurant analogy, is concise, and still accurate, though it omits some technical details. In terms of accuracy both score 10, quality A scores 9, B scores 8, and efficiency A scores 6, B scores 9. The higher total for B (26 vs 25) makes it the winner.\",\"scores\":{\"A\":{\"accuracy\":10,\"quality\":9,\"efficiency\":6},\"B\":{\"accuracy\":10,\"quality\":8,\"efficiency\":9}},\"verdict\":\"Output B is the winner: it delivers a clear, concise explanation that is fully accurate, while Output A, though thorough, is less efficient.\",\"winner\":\"B\"}"
+    },
+    "error": null,
+    "log": [
+      "Blind shuffle: coin flip -> SWAPPED (judge's 'Output A' is really B)",
+      "JSON validation: attempt 1 OK"
+    ]
+  }
+}

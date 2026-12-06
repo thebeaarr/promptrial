@@ -1,0 +1,57 @@
+{
+  "id": "f3b0f695",
+  "status": "done",
+  "mock": false,
+  "models": {
+    "agent": "openai/gpt-oss-20b",
+    "judge": "openai/gpt-oss-20b"
+  },
+  "reliability": [
+    "Blind Shuffle",
+    "JSON Validation(+1 retry)"
+  ],
+  "task": "Explain Variadic functions in c.",
+  "prompt_a": "You are a senior system engineer.",
+  "prompt_b": "You are a teacher for complete beginners. Use one everyday analogy.",
+  "agent_a": {
+    "status": "done",
+    "output": "## Variadic functions in C – the “…” trick\n\nA **variadic function** is a function that can accept an arbitrary number of arguments.  \nIn C the ellipsis (`...`) is the syntax that tells the compiler “the caller may supply more arguments after the named parameters”.\n\n```c\nint printf(const char *format, ...);   /* standard library example */\n```\n\nBelow is a deep‑dive into how they work, how to write one, and what you have to watch out for.\n\n---\n\n## 1. The anatomy of a variadic function\n\n| Step | What happens | Why it matters |\n|------|--------------|----------------|\n| **Declaration** | `int foo(int n, ...);` | The ellipsis must come *after* at least one named parameter. The named parameter is needed so the compiler knows where the variable part starts. |\n| **Include** | `#include <stdarg.h>` | Provides the `va_list`, `va_start`, `va_arg`, `va_end`, and `va_copy` macros. |\n| **Start** | `va_list ap; va_start(ap, n);` | `va_start` initializes `ap` so it points to the first variadic argument. The second argument (`n`) is the last named parameter. |\n| **Access** | `int x = va_arg(ap, int);` | `va_arg`",
+    "error": null
+  },
+  "agent_b": {
+    "status": "done",
+    "output": "### Variadic functions in C  \n*Think of them as “party planners” that can invite **any number of guests**.*\n\n---\n\n#### 1. The everyday analogy  \nImagine you’re planning a party.  \n- **Regular function** – You have a fixed invitation card that can list exactly 2 guests (e.g., “Invite Alice and Bob”).  \n- **Variadic function** – You have a special invitation card that can list *any number* of guests. You just keep adding names until you’re happy.\n\nIn C, a **variadic function** is a function that can accept a variable number of arguments, just like that special invitation card.\n\n---\n\n#### 2. Why we need it  \nSometimes you don’t know ahead of time how many values you’ll need to pass.  \nExamples in C:  \n\n| Function | Purpose | How it uses variable arguments |\n|----------|---------|--------------------------------|\n| `printf()` | Print formatted text | The first argument is a format string; the rest are the values to format. |\n| `scanf()` | Read formatted input | First argument is a format string; the rest are pointers to where the input should go. |\n| `sum()` (our example) | Add any number of integers | We’ll write our own function that can add 2, 3, 10, or 100 numbers. |\n\n---\n\n#### 3. The C machinery (`stdarg.h`)  \nC gives you a small toolbox to work with variable arguments:\n\n| Tool | What it does |\n|------|--------------|\n| `va_list` | A type that holds the state while you walk through the arguments. |\n| `va_start(va_list ap, last_fixed_arg)` | Initializes the list. `last_fixed_arg` is the last argument that was **not** variable (the one before the `...`). |\n| `va_arg(va_list ap, type)` | Retrieves the next argument and moves the pointer forward. |\n| `va_end(va_list ap)` | Cleans up (not strictly required on most platforms, but good practice). |\n\n---\n\n#### 4. A step‑by‑step example: `sum()`  \nBelow is a tiny function that can add any number of integers you give it.\n\n```c\n#include <stdio.h>\n#include <stdarg.h>   // 1. Bring in the variadic toolbox\n\n// 2. Function declaration: first arg says how many numbers follow\nint sum(int count, ...) {\n    va_list args;          // 3. Create a va_list to walk through arguments\n    va_start(args, count); // 4. Initialize it; 'count' is the last fixed arg\n\n    int total = 0;\n    for (int i = 0; i < count; i++) {\n        int num = va_arg(args, int); // 5. Grab the next int\n        total += num;\n    }\n\n    va_end(args);          // 6. Clean up\n    return total;\n}\n\nint main(void) {\n    printf(\"sum(3, 10, 20, 30) = %d\\n\", sum(3, 10, 20, 30));\n    printf(\"sum(5, 1, 2, 3, 4, 5) = %d\\n\", sum(5, 1, 2, 3, 4, 5));\n    return 0;\n}\n```\n\n**What’s happening?**\n\n1. `sum` receives a normal argument `count` that tells it how many numbers to expect.\n2. `va_start` tells the compiler: “Start reading after `count`.”\n3. Inside the loop, `va_arg` fetches the next integer each time.\n4. After the loop, `va_end` cleans up.\n\n---\n\n#### 5. A quick note on safety  \nWith variadic functions you must **know** the types and number of arguments, because the compiler can’t check them.  \nThat’s why `printf()` uses a *format string* first: it tells `printf` what types to expect.  \nIf you pass the wrong type, you’ll get garbage or a crash.\n\n---\n\n#### 6. Recap with the party analogy  \n\n| C concept | Party planning equivalent |\n|-----------|---------------------------|\n| `int count, ...` | “I will invite `count` friends.” |\n| `va_start` | “All right, let’s start adding names after the count.” |\n| `va_arg` | “Here’s the next friend’s name.” |\n| `va_end` | “Done listing names. Party’s ready!” |\n\nSo, a **variadic function** is just a function that can handle a flexible “guest list” of arguments, and C gives you a small set of tools (`stdarg.h`) to read that list safely. Happy coding, and enjoy your flexible function parties!",
+    "error": null
+  },
+  "judge": {
+    "status": "done",
+    "output": {
+      "scores": {
+        "A": {
+          "accuracy": 2,
+          "quality": 3,
+          "efficiency": 4
+        },
+        "B": {
+          "accuracy": 10,
+          "quality": 9,
+          "efficiency": 8
+        }
+      },
+      "totals": {
+        "A": 9,
+        "B": 27
+      },
+      "verdict": "Output A is a comprehensive, accurate, and well-presented explanation, whereas Output B is incomplete and lacks depth. Consequently, Output A is the superior answer.",
+      "reasoning": "Output A provides a complete, accurate, and well-structured explanation of variadic functions in C, including analogy, purpose, stdarg.h mechanics, a working example, safety notes, and a recap. It covers all aspects of the task and is clear and organized. Output B is truncated, missing key details and examples, making it incomplete and less useful. Therefore, A scores higher on all axes and is the winner.",
+      "winner": "B",
+      "swapped": true,
+      "raw": "{\"reasoning\":\"Output A provides a complete, accurate, and well-structured explanation of variadic functions in C, including analogy, purpose, stdarg.h mechanics, a working example, safety notes, and a recap. It covers all aspects of the task and is clear and organized. Output B is truncated, missing key details and examples, making it incomplete and less useful. Therefore, A scores higher on all axes and is the winner.\",\"scores\":{\"A\":{\"accuracy\":10,\"quality\":9,\"efficiency\":8},\"B\":{\"accuracy\":2,\"quality\":3,\"efficiency\":4}},\"verdict\":\"Output A is a comprehensive, accurate, and well-presented explanation, whereas Output B is incomplete and lacks depth. Consequently, Output A is the superior answer.\",\"winner\":\"A\"}"
+    },
+    "error": null,
+    "log": [
+      "Blind shuffle: coin flip -> SWAPPED (judge's 'Output A' is really B)",
+      "JSON validation: attempt 1 OK"
+    ]
+  }
+}

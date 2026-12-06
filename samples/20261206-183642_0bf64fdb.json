@@ -1,0 +1,57 @@
+{
+  "id": "0bf64fdb",
+  "status": "done",
+  "mock": true,
+  "models": {
+    "agent": "openai/gpt-oss-20b",
+    "judge": "openai/gpt-oss-20b"
+  },
+  "reliability": [
+    "Blind Shuffle",
+    "JSON Validation(+1 retry)"
+  ],
+  "task": "Explain recursion.",
+  "prompt_a": "Be friendly.",
+  "prompt_b": "3 bullets.",
+  "agent_a": {
+    "status": "done",
+    "output": "[MOCK ANSWER]\nI followed my instructions: \"Be friendly....\"\nTask was: \"Explain recursion.\"\nHere is a made-up answer.",
+    "error": null
+  },
+  "agent_b": {
+    "status": "done",
+    "output": "[MOCK ANSWER]\nI followed my instructions: \"3 bullets....\"\nTask was: \"Explain recursion.\"\nHere is a made-up answer.",
+    "error": null
+  },
+  "judge": {
+    "status": "done",
+    "output": {
+      "scores": {
+        "A": {
+          "accuracy": 5,
+          "quality": 5,
+          "efficiency": 6
+        },
+        "B": {
+          "accuracy": 8,
+          "quality": 4,
+          "efficiency": 8
+        }
+      },
+      "totals": {
+        "A": 16,
+        "B": 20
+      },
+      "verdict": "Mock verdict: one output followed the task more closely.",
+      "reasoning": "Mock reasoning compared both outputs to the task",
+      "winner": "B",
+      "swapped": false,
+      "raw": "{\"reasoning\" : \"Mock reasoning compared both outputs to the task\",\"scores\": {\"A\": {\"accuracy\": 5, \"quality\": 5, \"efficiency\": 6} , \"B\": {\"accuracy\": 8, \"quality\": 4, \"efficiency\": 8}},\"verdict\": \"Mock verdict: one output followed the task more closely.\",\"winner\": \"B\"}"
+    },
+    "error": null,
+    "log": [
+      "Blind shuffle: coin flip -> not swapped (judge's 'Output A' is really A)",
+      "JSON validation: attempt 1 OK"
+    ]
+  }
+}

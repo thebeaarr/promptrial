@@ -1,0 +1,32 @@
+{
+  "id": "50b3faf6",
+  "status": "done",
+  "mock": true,
+  "models": {
+    "agent": "openai/gpt-oss-20b",
+    "judge": "openai/gpt-oss-20b"
+  },
+  "reliability": [
+    "Blind Shuffle",
+    "JSON Validation(+1 retry)"
+  ],
+  "task": "Explain recursion.",
+  "prompt_a": "Be a friendly teacher.",
+  "prompt_b": "Use 3 bullets.",
+  "agent_a": {
+    "status": "done",
+    "output": "[MOCK ANSWER]\nI followed my instructions: \"Be a friendly teacher....\"\nTask was: \"Explain recursion.\"\nHere is a made-up answer.",
+    "error": null
+  },
+  "agent_b": {
+    "status": "done",
+    "output": "[MOCK ANSWER]\nI followed my instructions: \"Use 3 bullets....\"\nTask was: \"Explain recursion.\"\nHere is a made-up answer.",
+    "error": null
+  },
+  "judge": {
+    "status": "error",
+    "output": null,
+    "error": "TypeError: 'list' object is not callable",
+    "log": []
+  }
+}
