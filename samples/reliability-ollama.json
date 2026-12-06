@@ -1,0 +1,214 @@
+{
+  "source": "geometry-ollama.json",
+  "provider": "Ollama",
+  "mock": false,
+  "task": "A triangle has angles of 35° and 65°. What is its third angle?",
+  "outputs": {
+    "A": "The third angle is 80°.\n\n**Equation and Solution:**\n\n(35° + 65°) + x = 180°\n100° + x = 180°\nx = 180° - 100°\nx = 80°\n",
+    "B": "90° \nThe sum of the angles in any triangle is always 180°, so if two angles are 35° and 65°, the third angle must be 180° - 35° - 65° = 90°."
+  },
+  "model": "gemma3:4b",
+  "temperature": 0,
+  "comparisons": [
+    {
+      "settings": {
+        "axes": [
+          {
+            "name": "Accuracy",
+            "description": "Correctness and fulfilment of the task."
+          },
+          {
+            "name": "Quality",
+            "description": "Clarity, organisation, and writing."
+          },
+          {
+            "name": "Efficiency",
+            "description": "Concision and absence of irrelevant material or repetition."
+          }
+        ],
+        "minimum": 0,
+        "maximum": 10,
+        "system_prompt": "You are an impartial judge comparing two answers to the same task. Ignore presentation order and do not reward length by itself. Use only the task and candidate answers as evidence.",
+        "shuffle": false,
+        "validation": true,
+        "bidirectional": false
+      },
+      "result": {
+        "scores": {
+          "A": {
+            "Accuracy": 10,
+            "Quality": 10,
+            "Efficiency": 10
+          },
+          "B": {
+            "Accuracy": 10,
+            "Quality": 8,
+            "Efficiency": 8
+          }
+        },
+        "totals": {
+          "A": 30,
+          "B": 26
+        },
+        "winner": "A",
+        "verdict": "Both answers correctly calculate the third angle. Output A provides a more detailed and explicit solution, while Output B is concise and accurate."
+      },
+      "passes": [
+        {
+          "number": 1,
+          "order": [
+            "A",
+            "B"
+          ],
+          "status": "done",
+          "attempts": [
+            {
+              "number": 1,
+              "raw": "{\"scores\": {\"A\": {\"Accuracy\": 10, \"Quality\": 10, \"Efficiency\": 10}, \"B\": {\"Accuracy\": 10, \"Quality\": 8, \"Efficiency\": 8}}, \"verdict\": \"Both answers correctly calculate the third angle. Output A provides a more detailed and explicit solution, while Output B is concise and accurate.\", \"winner\": \"A\"}",
+              "error": null,
+              "correction": ""
+            }
+          ],
+          "response_format": "json_schema",
+          "scores": {
+            "A": {
+              "Accuracy": 10,
+              "Quality": 10,
+              "Efficiency": 10
+            },
+            "B": {
+              "Accuracy": 10,
+              "Quality": 8,
+              "Efficiency": 8
+            }
+          },
+          "totals": {
+            "A": 30,
+            "B": 26
+          },
+          "winner": "A",
+          "reported_winner": "A",
+          "verdict": "Both answers correctly calculate the third angle. Output A provides a more detailed and explicit solution, while Output B is concise and accurate."
+        }
+      ]
+    },
+    {
+      "settings": {
+        "axes": [
+          {
+            "name": "Accuracy",
+            "description": "Correctness and fulfilment of the task."
+          },
+          {
+            "name": "Quality",
+            "description": "Clarity, organisation, and writing."
+          },
+          {
+            "name": "Efficiency",
+            "description": "Concision and absence of irrelevant material or repetition."
+          }
+        ],
+        "minimum": 0,
+        "maximum": 10,
+        "system_prompt": "You are an impartial judge comparing two answers to the same task. Ignore presentation order and do not reward length by itself. Use only the task and candidate answers as evidence.",
+        "shuffle": false,
+        "validation": true,
+        "bidirectional": true
+      },
+      "result": {
+        "scores": {
+          "A": {
+            "Accuracy": 10.0,
+            "Quality": 9.0,
+            "Efficiency": 9.5
+          },
+          "B": {
+            "Accuracy": 10.0,
+            "Quality": 9.0,
+            "Efficiency": 9.0
+          }
+        },
+        "totals": {
+          "A": 28.5,
+          "B": 28.0
+        },
+        "winner": "A",
+        "verdict": "The two passes disagreed (A and B). On mean axis scores, Output A wins."
+      },
+      "passes": [
+        {
+          "number": 1,
+          "order": [
+            "A",
+            "B"
+          ],
+          "status": "done",
+          "attempts": [
+            {
+              "number": 1,
+              "raw": "{\"scores\": {\"A\": {\"Accuracy\": 10, \"Quality\": 10, \"Efficiency\": 10}, \"B\": {\"Accuracy\": 10, \"Quality\": 8, \"Efficiency\": 8}}, \"verdict\": \"Both answers correctly calculate the third angle. Output A provides a more detailed and explicit solution, while Output B is concise and accurate.\", \"winner\": \"A\"}",
+              "error": null,
+              "correction": ""
+            }
+          ],
+          "response_format": "json_schema",
+          "scores": {
+            "A": {
+              "Accuracy": 10,
+              "Quality": 10,
+              "Efficiency": 10
+            },
+            "B": {
+              "Accuracy": 10,
+              "Quality": 8,
+              "Efficiency": 8
+            }
+          },
+          "totals": {
+            "A": 30,
+            "B": 26
+          },
+          "winner": "A",
+          "reported_winner": "A",
+          "verdict": "Both answers correctly calculate the third angle. Output A provides a more detailed and explicit solution, while Output B is concise and accurate."
+        },
+        {
+          "number": 2,
+          "order": [
+            "B",
+            "A"
+          ],
+          "status": "done",
+          "attempts": [
+            {
+              "number": 1,
+              "raw": "{\"scores\": {\"A\": {\"Accuracy\": 10, \"Quality\": 10, \"Efficiency\": 10}, \"B\": {\"Accuracy\": 10, \"Quality\": 8, \"Efficiency\": 9}}, \"verdict\": \"Both answers correctly calculate the third angle. Output A provides a more concise explanation, while Output B includes an equation for clarity.\", \"winner\": \"A\"}",
+              "error": null,
+              "correction": ""
+            }
+          ],
+          "response_format": "json_schema",
+          "scores": {
+            "B": {
+              "Accuracy": 10,
+              "Quality": 10,
+              "Efficiency": 10
+            },
+            "A": {
+              "Accuracy": 10,
+              "Quality": 8,
+              "Efficiency": 9
+            }
+          },
+          "totals": {
+            "B": 30,
+            "A": 27
+          },
+          "winner": "B",
+          "reported_winner": "B",
+          "verdict": "Both answers correctly calculate the third angle. Output B provides a more concise explanation, while Output A includes an equation for clarity."
+        }
+      ]
+    }
+  ]
+}

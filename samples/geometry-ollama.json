@@ -1,0 +1,61 @@
+{
+  "id": "169e368ce0654441a3d33dae40a1c1d4",
+  "status": "done",
+  "provider": "Ollama",
+  "mock": false,
+  "models": {
+    "agent": "gemma3:4b",
+    "judge": "gemma3:4b"
+  },
+  "temperatures": {
+    "agent": 0.7,
+    "judge": 0
+  },
+  "reliability": [
+    "Blind shuffle",
+    "JSON validation · one retry"
+  ],
+  "task": "A triangle has angles of 35° and 65°. What is its third angle?",
+  "prompt_a": "Use a single equation and report the result in degrees.",
+  "prompt_b": "Give the answer followed by a one-sentence explanation.",
+  "agent_a": {
+    "status": "done",
+    "output": "The third angle is 80°.\n\n**Equation and Solution:**\n\n(35° + 65°) + x = 180°\n100° + x = 180°\nx = 180° - 100°\nx = 80°\n",
+    "error": null
+  },
+  "agent_b": {
+    "status": "done",
+    "output": "90° \nThe sum of the angles in any triangle is always 180°, so if two angles are 35° and 65°, the third angle must be 180° - 35° - 65° = 90°.",
+    "error": null
+  },
+  "judge": {
+    "status": "done",
+    "output": {
+      "scores": {
+        "A": {
+          "accuracy": 10,
+          "quality": 10,
+          "efficiency": 10
+        },
+        "B": {
+          "accuracy": 10,
+          "quality": 8,
+          "efficiency": 8
+        }
+      },
+      "totals": {
+        "A": 30,
+        "B": 26
+      },
+      "verdict": "Both answers correctly determine the third angle. Output A provides a more detailed and explicit solution, while Output B offers a concise and straightforward explanation.",
+      "winner": "A",
+      "swapped": false,
+      "raw": "```json\n{\"scores\":{\"A\":{\"accuracy\":10,\"quality\":10,\"efficiency\":10},\n\"B\":{\"accuracy\":10,\"quality\":8,\"efficiency\":8}},\"verdict\":\"Both answers correctly determine the third angle. Output A provides a more detailed and explicit solution, while Output B offers a concise and straightforward explanation.\",\"winner\":\"A\"}\n```"
+    },
+    "error": null,
+    "log": [
+      "Blind shuffle: presentation order A then B.",
+      "JSON validation: attempt 1 passed."
+    ]
+  }
+}

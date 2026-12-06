@@ -1,0 +1,61 @@
+{
+  "id": "220adb0bb9bb4922a132e67c7cf9b04b",
+  "status": "done",
+  "provider": "Ollama",
+  "mock": false,
+  "models": {
+    "agent": "gemma3:4b",
+    "judge": "gemma3:4b"
+  },
+  "temperatures": {
+    "agent": 0.7,
+    "judge": 0
+  },
+  "reliability": [
+    "Blind shuffle",
+    "JSON validation · one retry"
+  ],
+  "task": "Explique en français pourquoi la Lune change de forme apparente. Réponds en 60 mots maximum.",
+  "prompt_a": "Explique avec des mots simples pour un élève de 10 ans.",
+  "prompt_b": "Commence par corriger une idée reçue, puis donne le mécanisme en deux phrases.",
+  "agent_a": {
+    "status": "done",
+    "output": "La Lune ne change pas vraiment de forme, mais on la voit différemment de la Terre ! Cela s'appelle les phases de la Lune. En fait, la Lune est toujours ronde, mais elle nous apparaît comme une demi-lune, un croissant, un cercle complet, etc. parce que la quantité de lumière du Soleil qui nous parvient varie en fonction de la position de la Lune et de la Terre.\n",
+    "error": null
+  },
+  "agent_b": {
+    "status": "done",
+    "output": "L'idée reçue est que la Lune \"vole\" de la Terre. En réalité, la Lune tourne sur elle-même, créant des phases de lumière et d'ombre à mesure qu'elle nous approche et s'éloigne. Ce mouvement combiné avec la distance variable entre la Terre et la Lune est ce qui donne l'illusion des différentes formes lunaires.\n",
+    "error": null
+  },
+  "judge": {
+    "status": "done",
+    "output": {
+      "scores": {
+        "A": {
+          "accuracy": 10,
+          "quality": 9,
+          "efficiency": 9
+        },
+        "B": {
+          "accuracy": 7,
+          "quality": 6,
+          "efficiency": 8
+        }
+      },
+      "totals": {
+        "A": 28,
+        "B": 21
+      },
+      "verdict": "Both responses accurately explain the lunar phases. Output A is slightly better in terms of clarity and conciseness, while Output B offers a slightly more creative, though less direct, explanation.",
+      "winner": "A",
+      "swapped": false,
+      "raw": "```json\n{\"scores\":{\"A\":{\"accuracy\":10,\"quality\":9,\"efficiency\":9},\n\"B\":{\"accuracy\":7,\"quality\":6,\"efficiency\":8}},\"verdict\":\"Both responses accurately explain the lunar phases. Output A is slightly better in terms of clarity and conciseness, while Output B offers a slightly more creative, though less direct, explanation.\",\"winner\":\"A\"}\n```"
+    },
+    "error": null,
+    "log": [
+      "Blind shuffle: presentation order A then B.",
+      "JSON validation: attempt 1 passed."
+    ]
+  }
+}

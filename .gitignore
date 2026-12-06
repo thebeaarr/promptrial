@@ -7,3 +7,4 @@ venv/
 .venv/
 # runs saved automatically while testing (copy good ones to samples/)
 runs/
+*.pdf

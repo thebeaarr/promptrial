@@ -2,54 +2,104 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PrompTrial</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <h1>PrompTrial <small>Prompt Battle Arena</small></h1>
-
-  <!-- 1. The form: task + two prompts -->
-  <form id="form">
-    <label>Task (what both prompts must do)
-      <textarea id="task" rows="3" placeholder="Explain recursion to a 10 year old."></textarea>
-    </label>
-    <div class="cols">
-      <label class="side a">Prompt A
-        <textarea id="prompt_a" rows="5" placeholder="You are a friendly teacher..."></textarea>
-      </label>
-      <label class="side b">Prompt B
-        <textarea id="prompt_b" rows="5" placeholder="Answer in 3 bullet points..."></textarea>
-      </label>
-    </div>
-    <button id="run">Run battle</button>
-    <p id="form-error" class="error"></p>
-  </form>
-
-  <!-- 2. The pipeline: every stage visible -->
-  <section id="pipeline" hidden>
-    <div id="badges"></div>
-    <h2>Task</h2>
-    <pre id="p-task"></pre>
-
-    <div class="cols">
-      <div class="side a">
-        <h2>Agent A <span id="st-a" class="status"></span></h2>
-        <h3>Prompt A</h3><pre id="p-prompt-a"></pre>
-        <h3>Raw output A</h3><pre id="out-a"></pre>
+  <main>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Prompt evaluation arena</p>
+        <h1>Promp<span>Trial</span></h1>
+        <p>Compare prompts across a task, a benchmark, or a round-robin tournament.</p>
       </div>
-      <div class="side b">
-        <h2>Agent B <span id="st-b" class="status"></span></h2>
-        <h3>Prompt B</h3><pre id="p-prompt-b"></pre>
-        <h3>Raw output B</h3><pre id="out-b"></pre>
+      <span id="mode" class="badge">Checking inference mode</span>
+    </header>
+
+    <form id="form">
+      <fieldset id="setup" disabled>
+        <fieldset class="mode-picker">
+          <legend>Evaluation mode</legend>
+          <label><input type="radio" name="evaluation" value="battle" checked> Battle</label>
+          <label><input type="radio" name="evaluation" value="benchmark"> Benchmark</label>
+          <label><input type="radio" name="evaluation" value="tournament"> Tournament</label>
+        </fieldset>
+        <p id="mode-help"></p>
+
+        <label id="single-task">Task
+          <textarea required id="task" rows="3" placeholder="Explain recursion to a 10-year-old."></textarea>
+        </label>
+        <div id="benchmark-tasks" hidden>
+          <div id="tasks" class="input-list"></div>
+          <button class="secondary" type="button" id="add-task">Add task</button>
+        </div>
+
+        <div id="pair-prompts" class="cols">
+          <label class="side a">Prompt A
+            <textarea required id="prompt_a" rows="5" placeholder="Use a familiar analogy."></textarea>
+          </label>
+          <label class="side b">Prompt B
+            <textarea required id="prompt_b" rows="5" placeholder="Give a short example and explain the stopping condition."></textarea>
+          </label>
+        </div>
+        <div id="tournament-prompts" hidden>
+          <div id="prompts" class="cols input-list"></div>
+          <button class="secondary" type="button" id="add-prompt">Add prompt</button>
+        </div>
+
+        <details class="settings">
+          <summary>Judge rubric and reliability</summary>
+          <fieldset class="toggles">
+            <legend>Reliability techniques</legend>
+            <label><input type="checkbox" id="shuffle"> Blind shuffle</label>
+            <label><input type="checkbox" id="validation"> Strict JSON validation and retry</label>
+            <label><input type="checkbox" id="bidirectional"> Bidirectional judging</label>
+          </fieldset>
+          <p class="hint">Keep at least one technique active. Bidirectional judging uses two opposite-order passes per comparison.</p>
+
+          <div class="scale">
+            <label>Minimum score <input type="number" id="minimum" min="0" max="99" required></label>
+            <label>Maximum score <input type="number" id="maximum" min="1" max="100" required></label>
+          </div>
+          <h3>Scoring axes</h3>
+          <div id="axes" class="input-list"></div>
+          <button class="secondary" type="button" id="add-axis">Add axis</button>
+
+          <label class="system-label">Judge system prompt
+            <textarea required id="system_prompt" rows="4" maxlength="6000"></textarea>
+          </label>
+          <p class="hint">PrompTrial appends the configured rubric and JSON response format to this prompt.</p>
+          <button class="secondary" type="button" id="reset-judge">Reset Judge defaults</button>
+        </details>
+        <button id="run" type="submit">Run battle →</button>
+      </fieldset>
+      <p id="form-error" class="error" role="alert"></p>
+    </form>
+
+    <section id="pipeline" hidden>
+      <div class="section-header">
+        <h2 id="result-title">Results</h2>
+        <div id="badges" class="badges"></div>
       </div>
-    </div>
-
-    <h2>Judge <span id="st-j" class="status"></span></h2>
-    <ul id="judge-log"></ul>
-    <div id="scorecard"></div>
-  </section>
-
+      <p id="progress" role="status"></p>
+      <p id="run-error" class="error"></p>
+      <button class="secondary" type="button" id="resume" hidden>Resume live updates</button>
+      <details class="settings">
+        <summary>Judge configuration used in this run</summary>
+        <div id="applied-settings"></div>
+      </details>
+      <div id="aggregate"></div>
+      <div id="candidate-list"></div>
+      <div id="matches"></div>
+      <div id="exports" hidden>
+        <button class="secondary" type="button" id="export-json">Download JSON</button>
+        <button class="secondary" type="button" id="export-md">Download Markdown</button>
+      </div>
+    </section>
+  </main>
+  <script src="/static/report.js"></script>
   <script src="/static/app.js"></script>
 </body>
 </html>
