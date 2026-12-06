@@ -59,6 +59,8 @@ def validate(raw :str) -> dict:
         raise ValueError("No JSON object found")
 
     data = json.loads(raw[start:end+1]) # parse JSON
+    data["scores"] = {side.strip().upper(): {k.strip().lower(): v for k, v in axes.items()}
+                    for side, axes in data["scores"].items()}
     for side in ("A" , "B"):
         for axis in AXES:
             v = data["scores"][side][axis]
@@ -83,7 +85,7 @@ def run_judge(task: str , output_a : str ,output_b: str , log) -> dict:
 
     last_error = None 
     for attempt in range( 1, MAX_ATTEMPTS + 1):
-        raw = call_llm(JUDGE_SYSTEM_PROMPT , user_message , model=JUDGE_MODEL)
+        raw = call_llm(JUDGE_SYSTEM_PROMPT , user_message , model=JUDGE_MODEL , temperature=0)
         try : 
             data = validate(raw)
             log(f"JSON validation: attempt {attempt} OK")
@@ -93,6 +95,7 @@ def run_judge(task: str , output_a : str ,output_b: str , log) -> dict:
             log(f"JSON validation: attempt {attempt} REJECTED {last_error}")
     else:
         #for/else: runs only if we never hit break 
+        log(f"RAW judge output: {raw[:500]}")
         raise ValueError(f"judge gave invalid output {MAX_ATTEMPTS} times; "
                         f"refusing to declare a winner. Last error: {last_error}")
     #Map the judge's labels back to the real ones
@@ -102,7 +105,7 @@ def run_judge(task: str , output_a : str ,output_b: str , log) -> dict:
         return "B" if label == "A" else "A"
 
     scores = data["scores"]
-    real_scores = {"A": scores["B"] if swapped else scores["A"],} if swapped else scores
+    real_scores = {"A": scores["B"], "B": scores["A"]} if swapped else scores
     totals =  {k: sum(v.values()) for k , v in real_scores.items()}
     winner = unswap(data["winner"])
 

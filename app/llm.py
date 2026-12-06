@@ -78,8 +78,8 @@ def _mock_answer(system_prompt:str , user_message : str) -> str :
         if "[badjudge]" in system_prompt:
             return "Sorry, I think both are nice!" # malformed on purpose
         s = lambda: random.randint(4 , 10)
-        a = {"accuracy" : s() , "quality" : s() , "efficieny" : s() }
-        b = {"accuracy" : s() , "quality" : s() , "efficieny" : s() }
+        a = {"accuracy" : s() , "quality" : s() , "efficiency" : s() }
+        b = {"accuracy" : s() , "quality" : s() , "efficiency" : s() }
 
         ta  , tb = sum(a.values()) , sum(b.values())
 
@@ -90,5 +90,4 @@ def _mock_answer(system_prompt:str , user_message : str) -> str :
                 f'"winner": "{winner}"}}')
     return (f"[MOCK ANSWER]\nI followed my instructions: \"{system_prompt[:60]}...\"\n"
             f"Task was: \"{user_message[:80]}\"\nHere is a made-up answer.")
- 
     

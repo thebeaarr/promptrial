@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PrompTrial</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <h1>PrompTrial <small>Prompt Battle Arena</small></h1>
+
+  <!-- 1. The form: task + two prompts -->
+  <form id="form">
+    <label>Task (what both prompts must do)
+      <textarea id="task" rows="3" placeholder="Explain recursion to a 10 year old."></textarea>
+    </label>
+    <div class="cols">
+      <label class="side a">Prompt A
+        <textarea id="prompt_a" rows="5" placeholder="You are a friendly teacher..."></textarea>
+      </label>
+      <label class="side b">Prompt B
+        <textarea id="prompt_b" rows="5" placeholder="Answer in 3 bullet points..."></textarea>
+      </label>
+    </div>
+    <button id="run">Run battle</button>
+    <p id="form-error" class="error"></p>
+  </form>
+
+  <!-- 2. The pipeline: every stage visible -->
+  <section id="pipeline" hidden>
+    <div id="badges"></div>
+    <h2>Task</h2>
+    <pre id="p-task"></pre>
+
+    <div class="cols">
+      <div class="side a">
+        <h2>Agent A <span id="st-a" class="status"></span></h2>
+        <h3>Prompt A</h3><pre id="p-prompt-a"></pre>
+        <h3>Raw output A</h3><pre id="out-a"></pre>
+      </div>
+      <div class="side b">
+        <h2>Agent B <span id="st-b" class="status"></span></h2>
+        <h3>Prompt B</h3><pre id="p-prompt-b"></pre>
+        <h3>Raw output B</h3><pre id="out-b"></pre>
+      </div>
+    </div>
+
+    <h2>Judge <span id="st-j" class="status"></span></h2>
+    <ul id="judge-log"></ul>
+    <div id="scorecard"></div>
+  </section>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
