@@ -1,0 +1,9 @@
+# secrets
+.env
+# python
+__pycache__/
+*.pyc
+venv/
+.venv/
+# runs saved automatically while testing (copy good ones to samples/)
+runs/
