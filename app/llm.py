@@ -39,11 +39,11 @@ def call_llm(system_prompt:str , user_message: str ,model : str , temperature : 
 
 
     headers = {
-        "Authortization": f"Bearer {os.environ['GROQ_API_KEY']}"}
+        "Authorization": f"Bearer {os.environ['GROQ_API_KEY']}"}
 
     body = {
         "model": model,
-        "temprature": temperature,
+        "temperature": temperature,
         "messages": [
             # system = the "rules / personality"  of the model 
             {"role" : "system" , "content" : system_prompt},
@@ -61,6 +61,7 @@ def call_llm(system_prompt:str , user_message: str ,model : str , temperature : 
         raise RateLimitError(f"Rate limit exceeded. Retry after {wait} seconds.")
     if r.status_code != 200:
         raise LLMError(f"LLM API returned status {r.status_code}: {r.text[:300]}")
+    return r.json()["choices"][0]["message"]["content"]
 
 
 

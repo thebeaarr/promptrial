@@ -84,7 +84,7 @@ def _run(run_id: str):
     else :
         judge["status"] = "running"
         try :
-            judge["output"] = run_judge(state["task"], state["agent_a"]["output"] , state["agent_b"]["output"] , judge["log"])
+            judge["output"] = run_judge(state["task"], state["agent_a"]["output"], state["agent_b"]["output"], judge["log"].append)
             judge["status"] = "done"
         except Exception as e:
             judge["error"] = _describe(e)
